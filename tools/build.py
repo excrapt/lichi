@@ -12,6 +12,8 @@ EMAIL = 'lichisupport@gmail.com'
 INSTAGRAM = 'https://www.instagram.com/lichi_app/'
 UPDATED = {'uk': '5 листопада 2026 р.', 'en': 'November 5, 2026'}
 EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
+# Lichi in the App Store (2026-12-23); the link opens the visitor's own storefront.
+APP_STORE = 'https://apps.apple.com/app/id6827042574'
 
 T = {
     'uk': {
@@ -143,7 +145,7 @@ def home(lang):
             desc='Наведіть камеру на штрихкод — Lichi покаже оцінку складу від 0 до 10 і пояснить її простими словами.',
             h1='Що всередині продукту — простими словами',
             lead='Наведіть камеру iPhone на штрихкод, і Lichi покаже оцінку складу від 0 до 10 та пояснить, що в ньому добре, а на що варто звернути увагу.',
-            soon='Незабаром в App Store',
+            store_alt='Завантажити в App Store', store_badge='app-store-uk', store_size=(121, 41),
             scale_label='Шкала оцінки від 0 до 10: поганий, сумнівний, компромісний, хороший і дуже хороший склад. Приклад: 8,6 — дуже хороший склад',
             marker='8,6',
             scale_note='Приклад: 8,6 — дуже хороший склад',
@@ -224,7 +226,7 @@ def home(lang):
             desc='Point your camera at a barcode: Lichi gives the product a 0–10 ingredient score and explains it in plain words.',
             h1='What’s inside a product, in plain words',
             lead='Point your iPhone camera at a barcode, and Lichi gives the product a score from 0 to 10 and explains what is good in it and what to watch for.',
-            soon='Coming soon to the App Store',
+            store_alt='Download on the App Store', store_badge='app-store-en', store_size=(120, 40),
             scale_label='Score scale from 0 to 10: poor, questionable, compromise, good and very good composition. Example: 8.6 — very good composition',
             marker='8.6',
             scale_note='Example: 8.6 — very good composition',
@@ -392,7 +394,7 @@ def home(lang):
     <div class="hero-copy">
       <h1>{c['h1']}</h1>
       <p class="lead">{c['lead']}</p>
-      <span class="soon">{c['soon']}</span>
+      <a class="store" href="{APP_STORE}"><picture><source srcset="{root}assets/{c['store_badge']}-white.svg" media="(prefers-color-scheme: dark)"><img src="{root}assets/{c['store_badge']}.svg" alt="{c['store_alt']}" width="{c['store_size'][0]}" height="{c['store_size'][1]}"></picture></a>
       <div class="scale" role="img" aria-label="{c['scale_label']}">
         <div class="scale-track">
           <div class="scale-bar"><span class="poor"></span><span class="weak"></span><span class="mid"></span><span class="good"></span><span class="best"></span></div>

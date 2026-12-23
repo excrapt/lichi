@@ -124,8 +124,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--lychee); outli
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 48px; align-items: center; }
 .hero h1 { font-family: var(--round); font-weight: 800; font-size: clamp(42px, 6.2vw, 72px); line-height: 1.03; letter-spacing: -0.028em; margin: 0 0 20px; text-wrap: balance; }
 .hero .lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--muted); margin: 0 0 28px; max-width: 31em; text-wrap: pretty; }
-.soon { display: inline-flex; align-items: center; gap: 10px; font-family: var(--round); font-weight: 700; font-size: 16px; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--bg); }
-.soon::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--band-best); box-shadow: 0 0 0 4px color-mix(in srgb, var(--band-best) 30%, transparent); }
+/* Apple's own App Store badge, unchanged (black; white in the dark theme), at least 40 px high, clear space around it */
+.store { display: inline-block; line-height: 0; border-radius: 10px; }
+.store img { display: block; height: 54px; width: auto; }
+.store:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 .hero-art { position: relative; justify-self: center; width: min(100%, 400px); }
 .hero-art::before { content: ""; position: absolute; inset: -20%; border-radius: 50%; background: radial-gradient(closest-side, var(--glow) 0%, var(--glow) 45%, var(--glow-soft) 70%, transparent 100%); }
@@ -378,9 +380,9 @@ details[open]::details-content { block-size: auto; opacity: 1; }
 
 /* ---------- Motion: one load sequence in the hero, one reveal for the example card */
 @media (prefers-reduced-motion: no-preference) {
-  .hero h1, .hero .lead, .soon { animation: rise .45s var(--ease-out) both; }
+  .hero h1, .hero .lead, .store { animation: rise .45s var(--ease-out) both; }
   .hero .lead { animation-delay: .05s; }
-  .soon { animation-delay: .1s; }
+  .store { animation-delay: .1s; }
   .hero-art img { animation: pop-in .5s var(--ease-pop) both; }
   .hero-art::before, .hero-art::after { animation: fade-in .5s var(--ease-out) .15s both; }
   .scale-bar span { transform-origin: left center; animation: grow .6s var(--ease-out) both; }
@@ -402,9 +404,9 @@ details[open]::details-content { block-size: auto; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   details::details-content { transition: none; }
-  .hero h1, .hero .lead, .soon, .hero-art img, .hero-art::before, .hero-art::after, .scale { animation: fade-in .4s ease-out both; }
+  .hero h1, .hero .lead, .store, .hero-art img, .hero-art::before, .hero-art::after, .scale { animation: fade-in .4s ease-out both; }
   .hero .lead { animation-delay: .05s; }
-  .soon, .hero-art img, .hero-art::before, .hero-art::after { animation-delay: .1s; }
+  .store, .hero-art img, .hero-art::before, .hero-art::after { animation-delay: .1s; }
   .scale { animation-delay: .15s; }
   .js .example:not(.in) .ex-card, .js .anat:not(.in) .anat-pack, .js .anat:not(.in) .call, .js .anat:not(.in) .pack-score { opacity: 0; }
   .ex-card, .anat-pack, .call, .pack-score { transition: opacity .35s ease-out; }
