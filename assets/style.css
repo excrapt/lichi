@@ -126,7 +126,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--lychee); outli
 .hero .lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--muted); margin: 0 0 28px; max-width: 31em; text-wrap: pretty; }
 /* Apple's own App Store badge, unchanged (black; white in the dark theme), at least 40 px high, clear space around it */
 .store { display: inline-block; line-height: 0; border-radius: 10px; }
-.store img { display: block; height: 54px; width: auto; }
+.store img { display: block; height: 64px; width: auto; }
 .store:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 .hero-art { position: relative; justify-self: center; width: min(100%, 400px); }
